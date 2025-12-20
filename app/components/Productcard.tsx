@@ -83,8 +83,9 @@ const cartproducthandle = async (id: string) => {
         loading: "Adding to cart...",
         success: (res) => res.data.message || "Added to cart",
         error: (err) =>
-          err.response?.data?.message || "Could not add to cart",
-      }
+          err.response?.data?.message || "Product already in cart",
+        
+      },
     );
 
     await request; // optional if you need to wait

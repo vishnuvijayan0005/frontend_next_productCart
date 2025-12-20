@@ -3,7 +3,8 @@
 import api from "@/app/utils/baseUrl";
 import { createContext, useState, ReactNode, useContext } from "react";
 import { useRouter } from "next/navigation";
-const userData = [{ username: "admin", password: "12" }];
+import toast from "react-hot-toast";
+
 type AuthContextType = {
   login: (username: string, password: string) => void;
   user: string | null;
@@ -30,17 +31,30 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
       localStorage.setItem("usertoken", usertoken);
       localStorage.setItem("userrole", userrole);
       setUser(username);
+      toast.success(result.data.message,{position: "top-right",});
       router.push("/home")
     } else {
       console.log(result.data.message);
     }
   };
-  const logout = async ()=>{
-    setUser(null)
-    localStorage.removeItem("usertoken")
-    localStorage.removeItem("userrole")
-    router.push('/login')
+ const logout = async () => {
+  try {
+    setUser(null);
+    localStorage.removeItem("usertoken");
+    localStorage.removeItem("userrole");
+
+    toast.success("Logout Successfully", {
+      position: "top-right",
+    });
+
+    router.push("/login");
+  } catch (error) {
+    toast.error("Something went wrong", {
+      position: "top-right",
+    });
   }
+};
+
 
   return (
     <AuthContext.Provider value={{ user, login ,logout }}>
@@ -56,6 +70,6 @@ export const useAuth = () => {
   }
   return context;
 };
-// export const useAuth = () => useContext(AuthContext);
+
 
 export default AuthProvider;

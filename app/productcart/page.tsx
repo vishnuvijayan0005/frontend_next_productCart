@@ -6,6 +6,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { useRouter } from "next/navigation";
 import api from "../utils/baseUrl";
+import toast from "react-hot-toast";
 
 type CartItem = {
   id: string;          // cart document _id
@@ -87,13 +88,14 @@ export default function CartPage() {
     );
   };
 
-  // ❌ REMOVE ITEM
+ 
   const removeItem = async (productId: string) => {
     try {
-      await api.delete(`/cartdelete/${productId}`, {
+     const result= await api.delete(`/cartdelete/${productId}`, {
         headers: { Authorization: `Bearer ${token}` },
+        
       });
-
+      toast.success(result.data.message,{position:"top-right"})
       setCart((prev) =>
         prev.filter((item) => item.productId !== productId)
       );
